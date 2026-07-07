@@ -36,24 +36,10 @@ The project was carried through the **complete RTL-to-GDSII ASIC flow**: RTL des
 
 ## Architecture
 
-```
-                     ┌─────────────────────────────────────────────┐
-   instr, pc,        │                 arhtde_top                  │
-   priv_mode   ─────▶│  ┌─────────────────────┐                    │
-   opcode_field       │  │ instruction_monitor │──┐                 │
-                     │  └─────────────────────┘  │                 │
-   mem_req/we/       │  ┌─────────────────────┐  │                 │
-   addr/wdata  ─────▶│  │  memory_firewall    │──┤                 │
-                     │  └─────────────────────┘  ├──▶ threat_score_engine ──▶ secure_mode_controller ──▶ secure_mode_o
-   branch_taken,      │  ┌─────────────────────┐  │        │                        │              └─▶ lockdown_req_o
-   branch_target ────▶│  │ control_flow_checker│──┘        ▼                        ▼
-                     │  └─────────────────────┘     attack_logger        interrupt_controller ──▶ irq_o
-                     │                                     │                        ▲
-   psel/penable/     │  ┌─────────────────────┐            ▼                        │
-   pwrite/paddr ─────▶│  │ security_registers  │◀── CSR (APB-like) ──▶ log_rd_data/  sm_ack
-   pwdata/prdata      │  └─────────────────────┘                        log_empty/overflow
-                     └─────────────────────────────────────────────┘
-```
+<p align="center">
+  <img src="images/architecture.svg" alt="ARHTDE architecture block diagram" width="680">
+</p>
+<p align="center"><i>Sensor blocks feed the threat score engine, which drives the secure mode controller into system outputs and the interrupt controller. Security registers (CSR) configure the core logic; the attack logger records events.</i></p>
 
 ---
 
@@ -80,31 +66,6 @@ The project was carried through the **complete RTL-to-GDSII ASIC flow**: RTL des
 | VDD/VSS ring around the core | Vertical VDD/VSS stripes for IR-drop control |
 
 ---
-
-## Repository Structure
-
-```
-arhtde_rtl/
-├── rtl/                         Synthesizable RTL (9 modules + shared header)
-│   ├── arhtde_defines.vh        Global widths, event codes, FSM states
-│   ├── instruction_monitor.v    Illegal opcode + privilege-violation detection
-│   ├── memory_firewall.v        Region-based bounds/permission checking
-│   ├── control_flow_checker.v   Illegal jump + repeated-jump (glitch) detection
-│   ├── threat_score_engine.v    Arbitration, weighting, saturating decay-accumulate
-│   ├── attack_logger.v          16-entry circular attack log
-│   ├── security_registers.v     APB-like CSR block (config + status)
-│   ├── secure_mode_controller.v NORMAL→WARNING→SECURE→LOCKDOWN FSM
-│   ├── interrupt_controller.v   IRQ latch/priority, lockdown = NMI
-│   └── arhtde_top.v             Top-level integration
-├── tb/
-│   └── tb_arhtde.v              Self-checking testbench
-├── scripts/
-│   ├── genus_synth.tcl          Genus synthesis script (180 nm)
-│   ├── innovus_pnr.tcl          Innovus floorplan → place → CTS → route → signoff
-│   └── arhtde_constraints.sdc   Timing constraints (100 MHz monitor clock)
-├── outputs/                     Netlist, DEF, GDSII (generated)
-└── reports/                     Area, timing, power, DRC, CTS reports (generated)
-```
 
 ---
 
