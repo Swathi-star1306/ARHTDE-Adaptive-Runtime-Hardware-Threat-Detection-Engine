@@ -1,0 +1,204 @@
+
+Power Net Detected:
+        Voltage	    Name
+             0V	    VSS
+           0.9V	    VDD
+Using Power View: WORST_CASE.
+Load RC corner of view WORST_CASE
+
+Begin Power Analysis
+
+             0V	    VSS
+           0.9V	    VDD
+
+Begin Processing Timing Library for Power Calculation
+
+Begin Processing Timing Library for Power Calculation
+
+
+
+Begin Processing Power Net/Grid for Power Calculation
+
+Ended Processing Power Net/Grid for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2285.93MB/4003.39MB/2504.60MB)
+
+Begin Processing Timing Window Data for Power Calculation
+
+clk(100MHz) CK: assigning clock clk to net clk
+Ended Processing Timing Window Data for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2286.30MB/4003.39MB/2504.60MB)
+
+Begin Processing User Attributes
+
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2286.30MB/4003.39MB/2504.60MB)
+
+Begin Processing Signal Activity
+
+
+Starting Levelizing
+2026-Jul-04 04:44:41 (2026-Jul-04 08:44:41 GMT)
+2026-Jul-04 04:44:41 (2026-Jul-04 08:44:41 GMT): 10%
+2026-Jul-04 04:44:41 (2026-Jul-04 08:44:41 GMT): 20%
+2026-Jul-04 04:44:41 (2026-Jul-04 08:44:41 GMT): 30%
+2026-Jul-04 04:44:41 (2026-Jul-04 08:44:41 GMT): 40%
+2026-Jul-04 04:44:41 (2026-Jul-04 08:44:41 GMT): 50%
+2026-Jul-04 04:44:41 (2026-Jul-04 08:44:41 GMT): 60%
+2026-Jul-04 04:44:41 (2026-Jul-04 08:44:41 GMT): 70%
+2026-Jul-04 04:44:41 (2026-Jul-04 08:44:41 GMT): 80%
+2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT): 90%
+
+Finished Levelizing
+2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT)
+
+Starting Activity Propagation
+2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT)
+** INFO:  (VOLTUS_POWR-1356): No default input activity has been set. Defaulting to 0.2.
+Use 'set_default_switching_activity -input_activity' command to change the default activity value.
+
+2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT): 10%
+2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT): 20%
+
+Finished Activity Propagation
+2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT)
+Ended Processing Signal Activity: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2286.30MB/4003.39MB/2504.60MB)
+
+Begin Power Computation
+
+      ----------------------------------------------------------
+      # of cell(s) missing both power/leakage table: 0
+      # of cell(s) missing power table: 0
+      # of cell(s) missing leakage table: 0
+      ----------------------------------------------------------
+
+
+
+Starting Calculating power
+2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT)
+ ... Calculating switching power
+2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT): 10%
+2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT): 20%
+2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT): 30%
+2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT): 40%
+2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT): 50%
+ ... Calculating internal and leakage power
+2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT): 60%
+2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT): 70%
+2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT): 80%
+2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT): 90%
+
+Finished Calculating power
+2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT)
+      # of MSMV cell(s) missing power_level: 0
+Ended Power Computation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2287.89MB/4011.40MB/2504.60MB)
+
+Begin Processing User Attributes
+
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2287.89MB/4011.40MB/2504.60MB)
+
+Ended Power Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2287.89MB/4011.40MB/2504.60MB)
+
+Begin Boundary Leakage Calculation
+Ended Boundary Leakage Calculation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2287.89MB/4011.40MB/2504.60MB)
+Begin Static Power Report Generation
+*----------------------------------------------------------------------------------------
+*	Innovus 21.15-s110_1 (64bit) 09/23/2022 13:08 (Linux 3.10.0-693.el7.x86_64)
+*	
+*
+* 	Date & Time:	2026-Jul-04 04:44:42 (2026-Jul-04 08:44:42 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: arhtde_top
+*
+*	Liberty Libraries used:
+*	        WORST_CASE: /home/student/SWATHI_VLSI_PRIME/Secure_RISCV_ASIC/arhtde_rtl/rtl/arhtde_top1.enc.dat/libs/mmmc/slow.lib
+*
+*	Parasitic Files used:
+*
+*       Power View : WORST_CASE
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: 0.200000
+*
+*       Primary Input Activity: 0.200000
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs
+*
+*       report_power
+*
+-----------------------------------------------------------------------------------------
+*
+
+
+
+Total Power
+-----------------------------------------------------------------------------------------
+Total Internal Power:        6.20914239 	   80.6816%
+Total Switching Power:       1.03942235 	   13.5063%
+Total Leakage Power:         0.44729360 	    5.8121%
+Total Power:                 7.69585833
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                         4.841      0.1629      0.3563        5.36       69.65
+Macro                                  0           0           0           0           0
+IO                                     0           0           0           0           0
+Combinational                     0.2771       0.292     0.07574      0.6448       8.379
+Clock (Combinational)              1.091      0.5846     0.01528       1.691       21.97
+Clock (Sequential)                     0           0           0           0           0
+-----------------------------------------------------------------------------------------
+Total                              6.209       1.039      0.4473       7.696         100
+-----------------------------------------------------------------------------------------
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+VDD                       0.9      6.209       1.039      0.4473       7.696         100
+
+
+Clock                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+clk                                1.091      0.5846     0.01528       1.691       21.97
+-----------------------------------------------------------------------------------------
+Total                              1.091      0.5846     0.01528       1.691       21.97
+-----------------------------------------------------------------------------------------
+Clock: clk
+Clock Period: 0.010000 usec 
+Clock Toggle Rate:   200.0000 Mhz 
+Clock Static Probability:  0.5000
+  
+ 
+ 
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*              Highest Average Power:       CTS_ccl_a_buf_00064 (CLKBUFX16):          0.02287
+*              Highest Leakage Power:       CTS_ccl_a_buf_00047 (CLKBUFX12):        0.0002199
+*                Total Cap:      8.24456e-11 F
+*                Total instances in design:  6437
+*                Total instances in design with no power:     0
+*                Total instances in design with no activty:     0
+
+*                Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+ 
+** INFO:  (VOLTUS_POWR-3465): There are 0 decaps and 0 fillers in the design
+
+Ended Static Power Report Generation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2289.69MB/4011.40MB/2504.60MB)

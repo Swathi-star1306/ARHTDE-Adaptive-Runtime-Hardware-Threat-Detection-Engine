@@ -1,0 +1,3 @@
+    Hinst Name       Module Name          Inst Count           Total Area
+----------------------------------------------------------------------
+arhtde_top                                      6437            77269.650
