@@ -37,7 +37,7 @@ The project was carried through the **complete RTL-to-GDSII ASIC flow**: RTL des
 ## Architecture
 
 <p align="center">
-  <img src="images/architecture.svg" alt="ARHTDE architecture block diagram" width="680">
+<img width="803" height="602" alt="image" src="https://github.com/user-attachments/assets/6db766e4-2b07-4265-8865-ba054f75968d" />
 </p>
 <p align="center"><i>Sensor blocks feed the threat score engine, which drives the secure mode controller into system outputs and the interrupt controller. Security registers (CSR) configure the core logic; the attack logger records events.</i></p>
 
